@@ -1,15 +1,16 @@
-'use client'
+'use client';
 
-import Image from 'next/image'
+import Image from 'next/image';
+import { profileConfig } from '@/config';
 
 interface BannerSectionProps {
-  quote?: string
-  bannerImage?: string
+  quote?: string;
+  bannerImage?: string;
 }
 
 export default function BannerSection({ 
-  quote = "You make your own luck if you stay at it long enough.",
-  bannerImage = "/banner.jpg"
+  quote = profileConfig.quote,
+  bannerImage = profileConfig.bannerImage
 }: BannerSectionProps) {
   return (
     <div className="w-full mb-2 relative">
@@ -28,5 +29,5 @@ export default function BannerSection({
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,4 +1,5 @@
 'use client';
+
 import { FaLinkedin, FaXTwitter, FaGithub, FaPaperclip } from "react-icons/fa6";
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -6,38 +7,34 @@ import * as React from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import PortfolioStars from './PortfolioStars';
 import NeumorphButton from "./NeumorphButton";
+import { profileConfig, socialLinksConfig, SocialLinksConfig } from "@/config";
+
+const emptySubscribe = () => () => {};
+function useIsMounted() {
+  return React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
 
 interface ProfileHeaderProps {
-  name?: string
-  age?: string
-  title?: string
-  profileImage?: string
-  socialLinks?: {
-    twitter?: string
-    resume?: string
-    github?: string
-    linkedin?: string
-  }
+  name?: string;
+  age?: string;
+  title?: string;
+  profileImage?: string;
+  socialLinks?: SocialLinksConfig;
 }
 
 export default function ProfileHeader({
-  name = "N Bharath",
-  age = "21",
-  title = "engineer • developer • builder",
-  profileImage = "/pfp.jpg",
-  socialLinks = {
-    twitter: "https://x.com/zusty_dev",
-    github: "https://github.com/bharath200415",
-    linkedin: "https://www.linkedin.com/in/bharathcodes/",
-    resume: "https://drive.google.com/file/d/1iSZSnJGSgr--A4KbHTNRYYU7hat1pjDJ/view?usp=sharing",
-  }
+  name = profileConfig.name,
+  age = profileConfig.age,
+  title = profileConfig.title,
+  profileImage = profileConfig.profileImage,
+  socialLinks = socialLinksConfig
 }: ProfileHeaderProps) {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsMounted();
 
   return (
     <div className="flex-col -mt-10">
@@ -165,13 +162,13 @@ export default function ProfileHeader({
               <TooltipTrigger asChild>
                 <button
                   onClick={() => {
-                    const newTheme = theme === 'light' ? 'dark' : 'light'
+                    const newTheme = theme === 'light' ? 'dark' : 'light';
                     if (typeof document !== "undefined" && "startViewTransition" in document) {
                       ;(document as Document & { startViewTransition: (callback: () => void) => void }).startViewTransition(() => {
-                        setTheme(newTheme)
-                      })
+                        setTheme(newTheme);
+                      });
                     } else {
-                      setTheme(newTheme)
+                      setTheme(newTheme);
                     }
                   }}
                   className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8"
@@ -201,5 +198,5 @@ export default function ProfileHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }

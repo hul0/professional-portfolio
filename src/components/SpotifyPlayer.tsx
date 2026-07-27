@@ -1,132 +1,127 @@
-'use client'
+'use client';
 
-import { useState, useRef, useEffect } from 'react'
-import Image from 'next/image'
-import { Play, Pause } from 'lucide-react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import { Play, Pause } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { spotifyConfig, SpotifyConfig } from '@/config';
 
 interface SpotifyPlayerProps {
-    trackUrl?: string
-    albumArt?: string
-    songName?: string
-    artists?: string
-    audioSrc?: string
+    trackUrl?: string;
+    albumArt?: string;
+    songName?: string;
+    artists?: string;
+    audioSrc?: string;
 }
 
 export default function SpotifyPlayer({
-    trackUrl = 'https://open.spotify.com/track/56Rdvp163gJ4Bn9v1UqMC2',
-    albumArt = 'https://i.scdn.co/image/ab67616d0000b273cac307725b8259603f35b615',
-    songName = 'Blush',
-    artists = 'Prateek Kuhad',
-    audioSrc = '/Blush.mp3'
+    trackUrl = spotifyConfig.trackUrl,
+    albumArt = spotifyConfig.albumArt,
+    songName = spotifyConfig.songName,
+    artists = spotifyConfig.artists,
+    audioSrc = spotifyConfig.audioSrc
 }: SpotifyPlayerProps) {
-    const [isPlaying, setIsPlaying] = useState(false)
-    const [currentTime, setCurrentTime] = useState(0)
-    const [duration, setDuration] = useState(302) // 5:02 = 302 seconds
-    const [isExpanded, setIsExpanded] = useState(false)
-    const audioRef = useRef<HTMLAudioElement>(null)
-    const progressRef = useRef<HTMLDivElement>(null)
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(302);
+    const [isExpanded, setIsExpanded] = useState(false);
+    const audioRef = useRef<HTMLAudioElement>(null);
+    const progressRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const audio = audioRef.current
-        if (!audio) return
+        const audio = audioRef.current;
+        if (!audio) return;
 
         const handleTimeUpdate = () => {
-            setCurrentTime(audio.currentTime)
-        }
+            setCurrentTime(audio.currentTime);
+        };
 
         const handleLoadedMetadata = () => {
             if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
-                setDuration(audio.duration)
+                setDuration(audio.duration);
             }
-        }
+        };
 
         const handleDurationChange = () => {
             if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
-                setDuration(audio.duration)
+                setDuration(audio.duration);
             }
-        }
+        };
 
         const handleEnded = () => {
-            setIsPlaying(false)
-            setCurrentTime(0)
-            setIsExpanded(false)
-        }
+            setIsPlaying(false);
+            setCurrentTime(0);
+            setIsExpanded(false);
+        };
 
-        audio.addEventListener('timeupdate', handleTimeUpdate)
-        audio.addEventListener('loadedmetadata', handleLoadedMetadata)
-        audio.addEventListener('durationchange', handleDurationChange)
-        audio.addEventListener('ended', handleEnded)
+        audio.addEventListener('timeupdate', handleTimeUpdate);
+        audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+        audio.addEventListener('durationchange', handleDurationChange);
+        audio.addEventListener('ended', handleEnded);
 
-        // Try to get duration on mount
         if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
-            setDuration(audio.duration)
+            setDuration(audio.duration);
         }
 
         return () => {
-            audio.removeEventListener('timeupdate', handleTimeUpdate)
-            audio.removeEventListener('loadedmetadata', handleLoadedMetadata)
-            audio.removeEventListener('durationchange', handleDurationChange)
-            audio.removeEventListener('ended', handleEnded)
-        }
-    }, [])
+            audio.removeEventListener('timeupdate', handleTimeUpdate);
+            audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+            audio.removeEventListener('durationchange', handleDurationChange);
+            audio.removeEventListener('ended', handleEnded);
+        };
+    }, []);
 
     const togglePlay = async () => {
-        const audio = audioRef.current
-        if (!audio) return
+        const audio = audioRef.current;
+        if (!audio) return;
 
         if (isPlaying) {
-            audio.pause()
-            setIsPlaying(false)
+            audio.pause();
+            setIsPlaying(false);
         } else {
-            setIsExpanded(true)
+            setIsExpanded(true);
             try {
-                await audio.play()
-                setIsPlaying(true)
-                // Update duration after play starts
+                await audio.play();
+                setIsPlaying(true);
                 if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
-                    setDuration(audio.duration)
+                    setDuration(audio.duration);
                 }
             } catch (error) {
-                console.error('Error playing audio:', error)
+                console.error('Error playing audio:', error);
             }
         }
-    }
+    };
 
     const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-        const audio = audioRef.current
-        const progressBar = progressRef.current
-        if (!audio || !progressBar) return
+        const audio = audioRef.current;
+        const progressBar = progressRef.current;
+        if (!audio || !progressBar) return;
 
-        const rect = progressBar.getBoundingClientRect()
-        const clickX = e.clientX - rect.left
-        const width = rect.width
-        const percentage = clickX / width
-        const newTime = percentage * duration
+        const rect = progressBar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const width = rect.width;
+        const percentage = clickX / width;
+        const newTime = percentage * duration;
 
-        audio.currentTime = newTime
-        setCurrentTime(newTime)
-    }
+        audio.currentTime = newTime;
+        setCurrentTime(newTime);
+    };
 
     const formatTime = (time: number) => {
-        if (!time || isNaN(time) || time <= 0) return '0:00'
-        const minutes = Math.floor(time / 60)
-        const seconds = Math.floor(time % 60)
-        return `${minutes}:${seconds.toString().padStart(2, '0')}`
-    }
+        if (!time || isNaN(time) || time <= 0) return '0:00';
+        const minutes = Math.floor(time / 60);
+        const seconds = Math.floor(time % 60);
+        return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    };
 
-    const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0
+    const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
     return (
         <div className="w-full">
             <audio ref={audioRef} src={audioSrc} preload="auto" />
 
-            {/* Main Card */}
-            
             <div className="bg-neutral-50/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl border border-neutral-200/60 dark:border-neutral-800 p-4 transition-[background-color,border-color,box-shadow] duration-300 hover:shadow-sm">
-                {/* Top Row - Album art, info, and play button */}
                 <div className="flex items-center gap-3.5">
-                    {/* Album Art */}
                     <div className="shrink-0 w-13 h-13 sm:w-15 sm:h-15 rounded-lg overflow-hidden shadow-sm relative group">
                         <Image
                             src={albumArt}
@@ -147,9 +142,7 @@ export default function SpotifyPlayer({
                         )}
                     </div>
 
-                    {/* Song Info */}
                     <div className="flex-1 min-w-0">
-                        {/* Spotify Label */}
                         <div className="flex items-center gap-1.5 mb-0.5">
                             <svg
                                 viewBox="0 0 24 24"
@@ -163,7 +156,6 @@ export default function SpotifyPlayer({
                             </span>
                         </div>
 
-                        {/* Song Title - Clickable */}
                         <a
                             href={trackUrl}
                             target="_blank"
@@ -173,13 +165,11 @@ export default function SpotifyPlayer({
                             {songName}
                         </a>
 
-                        {/* Artists */}
                         <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
                             {artists}
                         </p>
                     </div>
 
-                    {/* Play/Pause Button */}
                     <button
                         onClick={togglePlay}
                         className="shrink-0 w-9 h-9 flex items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-850 transition-all bg-white dark:bg-neutral-900 cursor-pointer active:scale-95 shadow-sm"
@@ -193,7 +183,6 @@ export default function SpotifyPlayer({
                     </button>
                 </div>
 
-                {/* Expanded Player - Progress Bar */}
                 <AnimatePresence initial={false}>
                     {isExpanded && (
                         <motion.div
@@ -231,28 +220,21 @@ export default function SpotifyPlayer({
                             className="overflow-hidden"
                         >
                             <div className="mt-3.5 pt-3.5 border-t border-neutral-150 dark:border-neutral-850">
-                                {/* Progress Bar */}
                                 <div className="flex items-center gap-3">
                                     <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 w-8 text-right tabular-nums">
                                         {formatTime(currentTime)}
                                     </span>
 
-                                    {/* Clickable Progress Bar */}
                                     <div
                                         ref={progressRef}
                                         onClick={handleProgressClick}
                                         className="flex-1 relative h-1 cursor-pointer group"
                                     >
-                                        {/* Track background */}
                                         <div className="absolute inset-0 bg-neutral-200/80 dark:bg-neutral-800 rounded-full" />
-
-                                        {/* Progress fill */}
                                         <div
                                             className="absolute left-0 top-0 bottom-0 bg-[#1DB954] rounded-full transition-all"
                                             style={{ width: `${progressPercent}%` }}
                                         />
-
-                                        {/* Thumb */}
                                         <div
                                             className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-neutral-850 dark:bg-[#1DB954] rounded-full shadow transition-all scale-0 group-hover:scale-100"
                                             style={{
@@ -272,5 +254,5 @@ export default function SpotifyPlayer({
                 </AnimatePresence>
             </div>
         </div>
-    )
+    );
 }

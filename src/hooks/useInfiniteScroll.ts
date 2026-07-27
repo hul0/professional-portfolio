@@ -20,40 +20,24 @@ export const useInfiniteScroll = <T>(
     rootMargin = '100px'
   } = options;
 
-  const [displayedItems, setDisplayedItems] = useState<T[]>([]);
-  const [hasMore, setHasMore] = useState(true);
+  const [displayedCount, setDisplayedCount] = useState(initialItems);
   const [isLoading, setIsLoading] = useState(false);
   const observer = useRef<IntersectionObserver | null>(null);
 
-  // Initialize displayed items
-  useEffect(() => {
-    const initial = items.slice(0, initialItems);
-    setDisplayedItems(initial);
-    setHasMore(items.length > initialItems);
-  }, [items, initialItems]);
+  const displayedItems = items.slice(0, displayedCount);
+  const hasMore = displayedItems.length < items.length;
 
-  // Load more items with faster performance
   const loadMore = useCallback(() => {
     if (isLoading || !hasMore) return;
 
     setIsLoading(true);
     
-    // Reduced timeout for much faster loading
     setTimeout(() => {
-      setDisplayedItems(current => {
-        const currentLength = current.length;
-        const nextItems = items.slice(currentLength, currentLength + itemsPerLoad);
-        const newItems = [...current, ...nextItems];
-        
-        setHasMore(newItems.length < items.length);
-        setIsLoading(false);
-        
-        return newItems;
-      });
-    }, 50); // Much faster - reduced from 300ms to 50ms
-  }, [items, itemsPerLoad, isLoading, hasMore]);
+      setDisplayedCount((prev) => Math.min(prev + itemsPerLoad, items.length));
+      setIsLoading(false);
+    }, 50);
+  }, [items.length, itemsPerLoad, isLoading, hasMore]);
 
-  // Set up intersection observer
   const lastElementRef = useCallback((node: HTMLDivElement | null) => {
     if (isLoading) return;
     if (observer.current) observer.current.disconnect();
@@ -70,7 +54,6 @@ export const useInfiniteScroll = <T>(
     if (node) observer.current.observe(node);
   }, [isLoading, hasMore, loadMore, threshold, rootMargin]);
 
-  // Cleanup
   useEffect(() => {
     return () => {
       if (observer.current) {

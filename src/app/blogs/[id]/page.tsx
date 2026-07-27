@@ -1,48 +1,45 @@
-import { getBlogById } from '@/data/blogs'
-import { notFound } from 'next/navigation'
-import { Metadata } from 'next'
-import BlogPostClient from '@/components/BlogPostClient'
+import { getBlogById, siteConfig } from '@/config';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import BlogPostClient from '@/components/BlogPostClient';
 
 type Props = {
-  params: Promise<{ id: string }>
-}
+  params: Promise<{ id: string }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params
-  const blog = getBlogById(id)
+  const { id } = await params;
+  const blog = getBlogById(id);
   
   if (!blog) {
     return {
       title: 'Blog Post Not Found',
-    }
+    };
   }
   
   return {
-    title: `${blog.title} | Kartik Labhshetwar`,
-    description: blog.description || blog.title,
+    title: `${blog.title} | ${siteConfig.author.name}`,
+    description: blog.title,
     openGraph: {
       title: blog.title,
-      description: blog.description || blog.title,
+      description: blog.title,
       type: 'article',
-      publishedTime: blog.date,
-      authors: blog.author ? [blog.author] : undefined,
-      tags: blog.tags,
     },
     twitter: {
       card: 'summary_large_image',
       title: blog.title,
-      description: blog.description || blog.title,
+      description: blog.title,
     }
-  }
+  };
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { id } = await params
-  const blog = getBlogById(id)
+  const { id } = await params;
+  const blog = getBlogById(id);
   
   if (!blog) {
-    notFound()
+    notFound();
   }
   
-  return <BlogPostClient blog={blog} />
+  return <BlogPostClient blog={blog} />;
 }

@@ -1,35 +1,27 @@
-'use client'
+'use client';
+
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaPaperclip, FaXTwitter } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 import NeumorphButton from "./NeumorphButton";
 import { VisitorCount } from "./VisitorCount";
 import { Tooltip } from "./ui/tooltip-card";
+import { siteConfig, socialLinksConfig, profileConfig, SocialLinksConfig } from "@/config";
 
 interface ReachoutProps {
-  title?: string
-  subtitle?: string
-  socialLinks?: {
-    twitter?: string
-    resume?: string
-    github?: string
-    linkedin?: string
-    mail?: string
-  }
+  title?: string;
+  subtitle?: string;
+  socialLinks?: SocialLinksConfig;
 }
 
 export default function Reachout({
   title = "Let's connect",
   subtitle = "Find me on these platforms",
-  socialLinks = {
-    twitter: "https://x.com/bharathships",
-    github: "https://github.com/bharath200415",
-    linkedin: "https://www.linkedin.com/in/bharathcodes/",
-    // resume: "https://drive.google.com/file/d/1U8450r8Qsf9Xo1IcQhMdSrdzFY2__JXP/view?usp=sharing",
-    resume: "https://drive.google.com/file/d/1zqQYwQj1Q6D-HuQ94sw1UpVWXuoT-aPD/view?usp=sharing",
-    mail: "mailto:bharath200415@gmail.com"
-  }
+  socialLinks = socialLinksConfig
 }: ReachoutProps) {
+  const authorName = siteConfig.author.name;
+  const authorHandle = `@${siteConfig.author.handle}`;
+
   return (
     <div className="sm:px-12 px-4 pb-24 sm:pb-28">
       <div className="text-center sm:text-left w-full">
@@ -62,45 +54,34 @@ export default function Reachout({
                     <div className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
                       <div className="flex items-center gap-3">
                         <Image
-                          src="/pfp.jpg"
-                          alt=" Bharath"
+                          src={profileConfig.profileImage}
+                          alt={authorName}
                           width={56}
                           height={56}
                           className="h-14 w-14 rounded-full object-cover"
                         />
                         <div>
                           <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
-                            Bharath
+                            {authorName}
                           </p>
                           <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                            @Bharath200415 · he/him
+                            {authorHandle}
                           </p>
                         </div>
                       </div>
                       <p className="mt-3 text-xs text-neutral-700 dark:text-neutral-300">
-                        building cool stuff on a regular basis : )
-                      </p>
-                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
-                        <span className="font-medium text-neutral-900 dark:text-neutral-50">
-                          10
-                        </span>{" "}
-                        followers ·{" "}
-                        <span className="font-medium text-neutral-900 dark:text-neutral-50">
-                          30
-                        </span>{" "}
-                        following
+                        building cool stuff on a regular basis :)
                       </p>
                     </div>
                   </div>
                 }
               >
-                  <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
-                    <FaGithub className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
-                    <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
-                      GitHub
-                    </span>
-                  </NeumorphButton>
-                
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <FaGithub className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    GitHub
+                  </span>
+                </NeumorphButton>
               </Tooltip>
             </a>
           )}
@@ -130,12 +111,12 @@ export default function Reachout({
                   />
                 }
               >
-                  <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
-                    <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
-                    <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
-                      Twitter
-                    </span>
-                  </NeumorphButton>
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    Twitter
+                  </span>
+                </NeumorphButton>
               </Tooltip>
             </a>
           )}
@@ -176,7 +157,7 @@ export default function Reachout({
           )}
 
           {socialLinks.mail && (
-            <Tooltip content="bharath200415@gmail.com" padded>
+            <Tooltip content={socialLinks.mail.replace('mailto:', '')} padded>
               <a
                 className="touch-manipulation active:opacity-75"
                 href={socialLinks.mail}
@@ -228,12 +209,12 @@ export default function Reachout({
         <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-800">
           <div className="flex flex-col items-center space-y-2 sm:flex-row sm:justify-between sm:items-center sm:space-y-0 text-center sm:text-left">
             <div className="text-sm sm:text-md dark:text-white/40 text-black/40">
-              © {new Date().getFullYear()} Bharath.
+              © {new Date().getFullYear()} {authorName}.
             </div>
             <VisitorCount className="text-sm sm:text-md dark:text-white/40 text-black/40" />
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

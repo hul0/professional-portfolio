@@ -1,22 +1,28 @@
-'use client'
+'use client';
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useTheme } from 'next-themes'
-import { Moon, Sun } from 'lucide-react'
-import * as React from 'react'
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTheme } from 'next-themes';
+import { Moon, Sun } from 'lucide-react';
+import * as React from 'react';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import { navigationConfig } from '@/config';
+
+const emptySubscribe = () => () => {};
+function useIsMounted() {
+  return React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
 
 export default function PageNavigation() {
-  const { theme, setTheme } = useTheme()
-  const pathname = usePathname()
-  const [mounted, setMounted] = React.useState(false)
+  const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
+  const mounted = useIsMounted();
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const showBackArrow = pathname !== '/projects' && pathname !== '/blogs' && pathname !== '/sponsors'
+  const showBackArrow = !navigationConfig.backArrowExcludeRoutes.includes(pathname);
 
   return (
     <section className="flex items-center justify-between w-full will-change-transform" style={{ opacity: 1, filter: 'blur(0px)', transform: 'none' }}>
@@ -61,13 +67,13 @@ export default function PageNavigation() {
               <div className="w-7 h-7 bg-transparent has-hover:hover:bg-black/5 dark:has-hover:hover:bg-white/10 transition-[colors] duration-200 rounded-full flex items-center justify-center text-black/75 dark:text-white/80" tabIndex={0} style={{ transform: 'none' }}>
                 <button
                   onClick={() => {
-                    const newTheme = theme === 'light' ? 'dark' : 'light'
+                    const newTheme = theme === 'light' ? 'dark' : 'light';
                     if (typeof document !== "undefined" && "startViewTransition" in document) {
                       ;(document as Document & { startViewTransition: (callback: () => void) => void }).startViewTransition(() => {
-                        setTheme(newTheme)
-                      })
+                        setTheme(newTheme);
+                      });
                     } else {
-                      setTheme(newTheme)
+                      setTheme(newTheme);
                     }
                   }}
                   className="w-full h-full flex items-center justify-center"
@@ -88,6 +94,5 @@ export default function PageNavigation() {
         )}
       </div>
     </section>
-  )
+  );
 }
-

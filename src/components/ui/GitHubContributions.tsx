@@ -1,9 +1,23 @@
-'use client'
+'use client';
 
 import React from 'react';
-import GitHubCalendar from 'react-github-calendar';
+import * as ReactGitHubCalendar from 'react-github-calendar';
 import { useTheme } from 'next-themes';
 import { motion } from 'framer-motion';
+
+const emptySubscribe = () => () => {};
+function useIsMounted() {
+  return React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
+const GitHubCalendarComponent =
+  (ReactGitHubCalendar as unknown as { GitHubCalendar?: React.ComponentType<unknown> }).GitHubCalendar ||
+  (ReactGitHubCalendar as unknown as { default?: React.ComponentType<unknown> }).default ||
+  (ReactGitHubCalendar as unknown as React.ComponentType<unknown>);
 
 interface GitHubContributionsProps {
   username: string;
@@ -17,11 +31,7 @@ const GitHubContributions: React.FC<GitHubContributionsProps> = ({
   className = ""
 }) => {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsMounted();
 
   const theme = {
     light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
@@ -34,6 +44,16 @@ const GitHubContributions: React.FC<GitHubContributionsProps> = ({
     );
   }
 
+  const CalendarComp = GitHubCalendarComponent as React.ComponentType<{
+    username: string;
+    colorScheme?: 'light' | 'dark';
+    fontSize?: number;
+    blockSize?: number;
+    blockMargin?: number;
+    showWeekdayLabels?: boolean;
+    theme?: typeof theme;
+  }>;
+
   return (
     <div className={`relative overflow-hidden rounded-xl ${className}`}>
       <motion.div
@@ -43,8 +63,7 @@ const GitHubContributions: React.FC<GitHubContributionsProps> = ({
         transition={{ duration: 0.5 }}
       >
         <div className={`${compact ? 'p-2' : 'p-3'} hover:scale-[1.005] transition-transform duration-300`}>
-          
-          <GitHubCalendar
+          <CalendarComp
             username={username}
             colorScheme={resolvedTheme as "light" | "dark"}
             fontSize={compact ? 14 : 12}
