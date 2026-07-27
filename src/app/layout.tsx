@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Hanken_Grotesk } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollToTop } from "@/components/ui/ScrollAnimations";
 import GradualBlur from "@/components/GradualBlur";
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { Analytics } from "@vercel/analytics/react";
 import { siteConfig, profileConfig } from '@/config';
 
 const hkGrotesk = Hanken_Grotesk({
@@ -55,9 +56,7 @@ export const metadata: Metadata = {
     creator: `@${siteConfig.author.handle}`,
     images: [siteConfig.ogImage],
   },
-  verification: {
-    google: siteConfig.googleVerification,
-  },
+
 };
 
 export default function RootLayout({
@@ -82,9 +81,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href={profileConfig.profileImage} />
-        {siteConfig.googleVerification && (
-          <meta name="google-site-verification" content={siteConfig.googleVerification} />
-        )}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -100,27 +97,18 @@ export default function RootLayout({
           <div className="relative z-10">
             {children}
           </div>
-          <GradualBlur 
-            position="bottom" 
-            height="5rem" 
-            target="page" 
+          <GradualBlur
+            position="bottom"
+            height="5rem"
+            target="page"
             zIndex={1}
             strength={2}
             divCount={5}
           />
           <ScrollToTop />
         </ThemeProvider>
-        {siteConfig.analytics?.googleAnalyticsId && (
-          <GoogleAnalytics gaId={siteConfig.analytics.googleAnalyticsId} />
-        )}
-        {siteConfig.analytics?.databuddyClientId && (
-          <script
-            src="https://cdn.databuddy.cc/databuddy.js"
-            data-client-id={siteConfig.analytics.databuddyClientId}
-            data-enable-batching="true"
-            async
-          />
-        )}
+        <Analytics />
+
       </body>
     </html>
   );

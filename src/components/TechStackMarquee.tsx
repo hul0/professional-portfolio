@@ -19,6 +19,7 @@ function TechIcon({ tech, className = "" }: TechIconProps) {
             alt={tech.name}
             width={40}
             height={40}
+            unoptimized
             className="w-full h-full object-contain grayscale opacity-70 hover:opacity-90 transition-opacity"
             onError={(e) => {
               const target = e.target as HTMLImageElement;

@@ -4,19 +4,84 @@ export interface SkillItem {
 }
 
 export const skillsConfig: SkillItem[] = [
-  { name: 'TypeScript', icon: '/tech-icons/typescript.svg' },
-  { name: 'JavaScript', icon: '/tech-icons/javascript.svg' },
-  { name: 'React', icon: '/tech-icons/react.svg' },
-  { name: 'Next.js', icon: '/tech-icons/nextjs.svg' },
-  { name: 'Tailwind CSS', icon: '/tech-icons/tailwind.svg' },
-  { name: 'Node.js', icon: '/tech-icons/nodejs.svg' },
-  { name: 'Express.js', icon: '/tech-icons/express.svg' },
-  { name: 'Python', icon: '/tech-icons/python.svg' },
-  { name: 'FastAPI', icon: '/tech-icons/fastapi.svg' },
-  { name: 'PostgreSQL', icon: '/tech-icons/postgresql.svg' },
-  { name: 'MongoDB', icon: '/tech-icons/mongodb.svg' },
-  { name: 'Redis', icon: '/tech-icons/redis.svg' },
-  { name: 'Docker', icon: '/tech-icons/docker.svg' },
-  { name: 'AWS', icon: '/tech-icons/aws.svg' },
-  { name: 'Git', icon: '/tech-icons/git.svg' }
+  {
+    name: 'TypeScript',
+    icon: 'https://cdn.simpleicons.org/typescript',
+  },
+  {
+    name: 'JavaScript',
+    icon: 'https://cdn.simpleicons.org/javascript',
+  },
+  {
+    name: 'React',
+    icon: 'https://cdn.simpleicons.org/react',
+  },
+  {
+    name: 'Next.js',
+    icon: 'https://cdn.simpleicons.org/nextdotjs',
+  },
+  {
+    name: 'Tailwind CSS',
+    icon: 'https://cdn.simpleicons.org/tailwindcss',
+  },
+  {
+    name: 'Node.js',
+    icon: 'https://cdn.simpleicons.org/nodedotjs',
+  },
+  {
+    name: 'Express.js',
+    icon: 'https://cdn.simpleicons.org/express',
+  },
+  {
+    name: 'Python',
+    icon: 'https://cdn.simpleicons.org/python',
+  },
+  {
+    name: 'FastAPI',
+    icon: 'https://cdn.simpleicons.org/fastapi',
+  },
+  {
+    name: 'Go',
+    icon: 'https://cdn.simpleicons.org/go',
+  },
+  {
+    name: 'Rust',
+    icon: 'https://cdn.simpleicons.org/rust',
+  },
+  {
+    name: 'Flutter',
+    icon: 'https://cdn.simpleicons.org/flutter',
+  },
+  {
+    name: 'PostgreSQL',
+    icon: 'https://cdn.simpleicons.org/postgresql',
+  },
+  {
+    name: 'SQLite',
+    icon: 'https://cdn.simpleicons.org/sqlite',
+  },
+  {
+    name: 'Redis',
+    icon: 'https://cdn.simpleicons.org/redis',
+  },
+  {
+    name: 'Docker',
+    icon: 'https://cdn.simpleicons.org/docker',
+  },
+  {
+    name: 'Cloudflare',
+    icon: 'https://cdn.simpleicons.org/cloudflare',
+  },
+  {
+    name: 'Git',
+    icon: 'https://cdn.simpleicons.org/git',
+  },
+  {
+    name: 'GitHub',
+    icon: 'https://cdn.simpleicons.org/github',
+  },
+  {
+    name: 'Linux',
+    icon: 'https://cdn.simpleicons.org/linux',
+  },
 ];

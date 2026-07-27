@@ -13,11 +13,6 @@ export interface SiteConfig {
   keywords: string[];
   ogImage: string;
   githubRepo: string;
-  googleVerification: string;
-  analytics?: {
-    googleAnalyticsId?: string;
-    databuddyClientId?: string;
-  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -29,7 +24,7 @@ export const siteConfig: SiteConfig = {
     bio: 'Full-Stack Developer & AI Engineer',
     url: 'https://github.com/hul0',
   },
-  siteUrl: 'https://hulo.crine.in',
+  siteUrl: 'https://www.hulo.codes',
   title: 'Rupam Ghosh — Portfolio',
   description: 'Full-stack developer, building scalable applications, software systems, and modern digital experiences.',
   keywords: [
@@ -44,9 +39,4 @@ export const siteConfig: SiteConfig = {
   ],
   ogImage: '/open-graph.png',
   githubRepo: 'https://github.com/hul0/professional-portfolio',
-  googleVerification: 'tMCNs2fgM6voEHBd3JsySffMFSiUCQDEFEF1iYI3-ZQ',
-  analytics: {
-    googleAnalyticsId: 'G-4B5V7RW0N3',
-    databuddyClientId: '2cYj0B5Uv0T4q70DhnoAc'
-  }
 };

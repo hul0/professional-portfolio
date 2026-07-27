@@ -10,12 +10,13 @@ export interface ProfileConfig {
 
 export const profileConfig: ProfileConfig = {
   name: 'Rupam Ghosh',
-  age: '21',
-  title: 'fullstack developer • AI engineer',
-  profileImage: '/pfp.jpg',
+  age: '19',
+  title: 'Cybersecurity Enthusiast • Full Stack Developer',
+  profileImage: 'images/hulo-pfp.webp',
   bannerImage: '/pixel-mountain-lake.png',
   quote: 'Build what you wish existed.',
   bioParagraphs: [
-    'I build from zero. Whether it\'s frontend, backend, full-stack applications, or AI-powered experiences, I work across the entire development lifecycle. From UI/UX to deployment to user feedback, I care less about technology debates and more about delivering results that people love using.'
+    'I’m a Computer Science undergraduate student interested in software engineering, cybersecurity, and open-source development.',
+    'I enjoy building practical software, exploring new technologies, and learning by working on real-world problems.'
   ]
 };
