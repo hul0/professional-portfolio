@@ -8,12 +8,15 @@ import ContentSection from './ContentSection';
 import ContentParagraph from './ContentParagraph';
 import SectionBorder from './SectionBorder';
 import ExperienceContent from './ExperienceContent';
+import EducationContent from './EducationContent';
+import CertificationsContent from './CertificationsContent';
+import { AchievementCard } from './AchievementCard';
 import Reachout from './Reachout';
 import CallToAction from './CallToAction';
 import ContributionsDisplay from './ContributionsDisplay';
 import TechStackMarquee from './TechStackMarquee';
 import { Reveal } from './Reveal';
-import { projectsConfig, blogsConfig, siteConfig } from '@/config';
+import { projectsConfig, blogsConfig, achievementsConfig, siteConfig } from '@/config';
 import { MasonryProjectCard } from './MasonryProjectCard';
 import { BlogCard } from './BlogCard';
 import NeumorphButton from './NeumorphButton';
@@ -47,7 +50,7 @@ export default function NewHeroSection() {
               {/* Current Role Section */}
               <Reveal delay={0.1}>
                 <ContentSection
-                  subtitle="AI Engineer | Full-stack Developer"
+                  subtitle="Cybersecurity Enthusiast • Full Stack Developer"
                   title=''
                   className="mt-6"
                 >
@@ -63,7 +66,10 @@ export default function NewHeroSection() {
               <Reveal delay={0.1}>
                 <ContentSection className="pb-6 sm:pb-8 pt-4 sm:pt-6 px-2 sm:px-0">
                   <ContentParagraph className="mb-2 text-base sm:text-lg">
-                    <span className="font-medium dark:text-white text-black">I build from zero.</span> Whether it&apos;s frontend, backend, full-stack applications, or AI-powered experiences, I work across the entire development lifecycle. From UI/UX to deployment to user feedback, I care less about technology debates and more about delivering results that people love using.
+                    I&apos;m a Computer Science undergraduate student interested in software engineering, cybersecurity, and open-source development.
+                  </ContentParagraph>
+                  <ContentParagraph className="mb-2 text-base sm:text-lg">
+                    I enjoy building practical software, exploring new technologies, and learning by working on real-world problems.
                   </ContentParagraph>
 
                   <div className="mt-4 -mb-3 sm:mt-6 sm:px-0">
@@ -82,6 +88,60 @@ export default function NewHeroSection() {
                   <h2 className="text-base sm:text-xl mb-3 opacity-70 mt-4 sm:mt-6 px-4 font-[family-name:var(--font-instrument-serif)]">Professional Experience</h2>
                   <div className="px-4">
                     <ExperienceContent />
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.05}>
+                <SectionBorder className="mt-4" />
+              </Reveal>
+
+              {/* Education Section */}
+              <Reveal delay={0.1}>
+                <div className="sm:px-12 py-2">
+                  <h2 className="text-base sm:text-xl mb-3 opacity-70 mt-4 sm:mt-6 px-4 font-[family-name:var(--font-instrument-serif)]">Education</h2>
+                  <div className="px-4">
+                    <EducationContent />
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.05}>
+                <SectionBorder className="mt-4" />
+              </Reveal>
+
+              {/* Certifications Section */}
+              <Reveal delay={0.1}>
+                <div className="sm:px-12 py-2">
+                  <h2 className="text-base sm:text-xl mb-3 opacity-70 mt-4 sm:mt-6 px-4 font-[family-name:var(--font-instrument-serif)]">Certifications</h2>
+                  <div className="px-4">
+                    <CertificationsContent />
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.05}>
+                <SectionBorder className="mt-4" />
+              </Reveal>
+
+              {/* Achievements Section */}
+              <Reveal delay={0.1}>
+                <div className="sm:px-12 py-2">
+                  <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
+                    <h2 className="text-base sm:text-xl opacity-70 font-[family-name:var(--font-instrument-serif)]">Achievements</h2>
+                  </div>
+                  <div className="px-4 space-y-3">
+                    {achievementsConfig.slice(0, 2).map((achievement) => (
+                      <AchievementCard key={achievement.id} achievement={achievement} />
+                    ))}
+                  </div>
+                  <div className="px-4 flex justify-center mt-6 sm:mt-8 mb-4 sm:mb-6">
+                    <Link href="/achievements">
+                      <NeumorphButton className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm text-neutral-800 dark:text-white/80 hover:text-neutral-900 dark:hover:text-white">
+                        <span>View All</span>
+                        <span>→</span>
+                      </NeumorphButton>
+                    </Link>
                   </div>
                 </div>
               </Reveal>

@@ -18,7 +18,7 @@ Welcome! This document provides essential instructions, architectural context, a
 
 > [!IMPORTANT]
 > 1. **Changelogs**: Maintain change history in `CHANGELOG.md`
-> 2. **Configuration-Driven**: All portfolio data (profile, projects, experience, blogs, sponsors, social links) MUST reside in `src/config/`. NEVER hardcode personal details or content directly inside React components.
+> 2. **Configuration-Driven**: All portfolio data (profile, projects, experience, education, certifications, achievements, blogs, sponsors, social links) MUST reside in `src/config/`. NEVER hardcode personal details or content directly inside React components.
 > 3. **Package Manager**: Use **`pnpm`** exclusively (`pnpm install`, `pnpm dev`, `pnpm build`, `pnpm run lint`). Do NOT commit `package-lock.json` or `bun.lock`.
 > 4. **Attribution**: Preserve [`ATTRIBUTION.md`](ATTRIBUTION.md) and original license attributions at all times.
 > 5. **Type Safety**: Maintain 100% strict TypeScript types. Avoid using `any` or disabling type checking.
@@ -48,6 +48,9 @@ src/config/
 ├── profile.ts       # Hero details, tagline, profile & banner images, bio
 ├── social.ts        # Social links (GitHub, Twitter, LinkedIn, Mail, Resume)
 ├── experience.ts    # Work timeline items, positions, achievements
+├── education.ts     # Academic degrees, institutions, study fields
+├── certifications.ts # Technical certifications & credentials
+├── achievements.ts  # Honors, awards, hackathons & milestones
 ├── projects.ts      # Proof-of-work project showcase listings
 ├── blogs.ts         # Articles & curated reads
 ├── sponsors.ts      # Sponsorship page data & links
