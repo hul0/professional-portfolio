@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
   name: 'Rupam Ghosh',
   age: '19',
   title: 'Cybersecurity Enthusiast • Full Stack Developer',
-  profileImage: 'images/hulo-pfp.webp',
+  profileImage: '/images/hulo-pfp.webp',
   bannerImage: '/pixel-mountain-lake.png',
   quote: 'Build what you wish existed.',
   bioParagraphs: [

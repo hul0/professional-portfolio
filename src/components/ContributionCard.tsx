@@ -28,10 +28,10 @@ export default function OpenSourceContributionsCard() {
     const loadContributions = async () => {
       try {
         setLoading(true)
-        
-        const response = await fetch('/api/github-contributions?username=KartikLabhshetwar&limit=50')
+
+        const response = await fetch('/api/github-contributions?username=hul0&limit=50')
         const data = await response.json()
-        
+
         if (data.success && data.contributions.length > 0) {
           setContributions(data.contributions)
         }
@@ -76,51 +76,51 @@ export default function OpenSourceContributionsCard() {
       ) : (
         <div className="space-y-4 group">
           {displayedContributions.map((contribution, index) => (
-          <motion.div
-            key={contribution.title}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.1 }}
-            className="group/item transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
-                  {contribution.state === 'merged' && (
-                    <GitMerge className="w-4 h-4 text-purple-500 dark:text-purple-400 shrink-0 transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100" />
-                  )}
-                  <h4 className="text-sm sm:text-[15px] leading-6 sm:leading-7 text-black/80 group-has-hover:text-black/40 group-has-hover:group-hover/item:text-black dark:text-white/80 dark:group-has-hover:text-white/40 dark:group-has-hover:group-hover/item:text-white font-medium transition-colors duration-300">
-                    {contribution.title}
-                  </h4>
-                  <span className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 shrink-0 group-has-hover:text-neutral-400 dark:group-has-hover:text-neutral-500 group-has-hover:group-hover/item:text-neutral-500 dark:group-has-hover:group-hover/item:text-neutral-400 transition-colors duration-300">{contribution.date}</span>
+            <motion.div
+              key={contribution.title}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="group/item transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                    {contribution.state === 'merged' && (
+                      <GitMerge className="w-4 h-4 text-purple-500 dark:text-purple-400 shrink-0 transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100" />
+                    )}
+                    <h4 className="text-sm sm:text-[15px] leading-6 sm:leading-7 text-black/80 group-has-hover:text-black/40 group-has-hover:group-hover/item:text-black dark:text-white/80 dark:group-has-hover:text-white/40 dark:group-has-hover:group-hover/item:text-white font-medium transition-colors duration-300">
+                      {contribution.title}
+                    </h4>
+                    <span className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 shrink-0 group-has-hover:text-neutral-400 dark:group-has-hover:text-neutral-500 group-has-hover:group-hover/item:text-neutral-500 dark:group-has-hover:group-hover/item:text-neutral-400 transition-colors duration-300">{contribution.date}</span>
+                  </div>
+
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 group-has-hover:text-neutral-400 dark:group-has-hover:text-neutral-500 group-has-hover:group-hover/item:text-neutral-600 dark:group-has-hover:group-hover/item:text-neutral-400 leading-relaxed transition-colors duration-300">
+                    {contribution.description}
+                  </p>
                 </div>
-                
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 group-has-hover:text-neutral-400 dark:group-has-hover:text-neutral-500 group-has-hover:group-hover/item:text-neutral-600 dark:group-has-hover:group-hover/item:text-neutral-400 leading-relaxed transition-colors duration-300">
-                  {contribution.description}
-                </p>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Link
+                      href={contribution.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 p-2 rounded-lg bg-neutral-200 border-2 border-neutral-500 dark:bg-neutral-800 dark:border-neutral-500 transition-all duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100"
+                    >
+                      <ArrowUpRight className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    View contribution
+                  </TooltipContent>
+                </Tooltip>
               </div>
-              
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Link
-                    href={contribution.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 p-2 rounded-lg bg-neutral-200 border-2 border-neutral-500 dark:bg-neutral-800 dark:border-neutral-500 transition-all duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100"
-                  >
-                    <ArrowUpRight className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  View contribution
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            
-            {index < displayedContributions.length - 1 && (
-              <div className="mt-4 border-b border-neutral-300 dark:border-[#2E2E2E] transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100" />
-            )}
-          </motion.div>
+
+              {index < displayedContributions.length - 1 && (
+                <div className="mt-4 border-b border-neutral-300 dark:border-[#2E2E2E] transition-opacity duration-300 group-has-hover:opacity-40 group-has-hover:group-hover/item:opacity-100" />
+              )}
+            </motion.div>
           ))}
         </div>
       )}

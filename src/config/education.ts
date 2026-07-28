@@ -19,8 +19,7 @@ export const educationConfig: EducationItem[] = [
     duration: "2025 – 2029",
     description: "Focusing on computer science fundamentals, software engineering, cybersecurity, data structures, backend engineering, and open-source software.",
     achievements: [
-      "CGPA: 7.98",
-      "Secured 45th rank among 30000+ students in the state level Hackathon in the year 2025-26"
+      "CGPA: 7.98"
     ],
     logoUrl: "https://www.nsec.ac.in/images/nsec_logo_w149xh200.png"
   }

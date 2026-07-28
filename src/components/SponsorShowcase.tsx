@@ -14,10 +14,10 @@ interface SponsorShowcaseProps {
   showEmptySlot?: boolean;
 }
 
-export default function SponsorShowcase({ 
-  sponsors, 
+export default function SponsorShowcase({
+  sponsors,
   className = '',
-  sponsorUrl = 'https://github.com/sponsors/KartikLabhshetwar',
+  sponsorUrl = 'https://github.com/sponsors/hul0',
   showEmptySlot = true,
 }: SponsorShowcaseProps) {
   if (sponsors.length === 0) {

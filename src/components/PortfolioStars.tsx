@@ -10,9 +10,9 @@ export default function PortfolioStars() {
   useEffect(() => {
     const fetchStars = async () => {
       try {
-        const response = await fetch('/api/github-stars?owner=KartikLabhshetwar&repo=portfolio')
+        const response = await fetch('/api/github-stars?owner=hul0&repo=professional-portfolio')
         const data = await response.json()
-        
+
         if (data.success) {
           setStarCount(data.stars)
         }
@@ -31,9 +31,9 @@ export default function PortfolioStars() {
   }
 
   return (
-    <GitHubStars 
-      repo="KartikLabhshetwar/portfolio" 
-      stargazersCount={starCount} 
+    <GitHubStars
+      repo="hul0/professional-portfolio"
+      stargazersCount={starCount}
     />
   )
 }

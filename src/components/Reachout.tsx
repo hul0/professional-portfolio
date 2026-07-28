@@ -29,10 +29,10 @@ export default function Reachout({
             {title}
           </h2>
           <p className="opacity-20 text-md sm:text-lg mb-3 sm:mb-4">
-           {subtitle}
+            {subtitle}
           </p>
         </div>
-        
+
         <div className="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4">
           {socialLinks.github && (
             <a
@@ -69,7 +69,7 @@ export default function Reachout({
                         </div>
                       </div>
                       <p className="mt-3 text-xs text-neutral-700 dark:text-neutral-300">
-                        building cool stuff on a regular basis :)
+                        Build what you wish existed
                       </p>
                     </div>
                   </div>
@@ -84,7 +84,7 @@ export default function Reachout({
               </Tooltip>
             </a>
           )}
-          
+
           {socialLinks.twitter && (
             <a
               className="touch-manipulation active:opacity-75"
@@ -119,14 +119,14 @@ export default function Reachout({
               </Tooltip>
             </a>
           )}
-          
+
           {socialLinks.linkedin && (
             <Tooltip
               content={
                 <Image
                   width={1596}
                   height={1108}
-                  src="/linkedinn.png"
+                  src="/linkedin.webp"
                   alt="LinkedIn"
                   className="rounded-sm max-w-full h-auto"
                   unoptimized
@@ -178,7 +178,7 @@ export default function Reachout({
               </a>
             </Tooltip>
           )}
-          
+
           {socialLinks.resume && (
             <Tooltip content="View my resume" padded>
               <a
@@ -203,7 +203,7 @@ export default function Reachout({
             </Tooltip>
           )}
         </div>
-        
+
         {/* Footer Section */}
         <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-800">
           <div className="flex flex-col items-center space-y-2 sm:flex-row sm:justify-between sm:items-center sm:space-y-0 text-center sm:text-left">

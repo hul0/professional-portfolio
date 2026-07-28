@@ -6,29 +6,42 @@ export interface AchievementItem {
   organization?: string;
   category?: 'hackathon' | 'open-source' | 'academic' | 'competition' | 'other';
   link?: string;
-  image?: string;
+  logoUrl?: string;
+  imageUrl?: string;
   tags?: string[];
 }
 
 export const achievementsConfig: AchievementItem[] = [
   {
-    id: "achievement-1",
-    title: "Open Source Milestone & Core Contributions",
-    description: "Contributed to major open-source repositories and digital humanities text preservation initiatives.",
+    id: "inspire-hack-2025",
+    title: "Inspire Hack 2025 - Winners",
+    description: "Secured 1st place at the Inspire Hack 2025, organized by Phoenix Club. Our project, \"PANE : Pictorial Adversarial Noise Encryption\" stood out among 20 teams for its innovation in adversarial noise encryption to protect images from AI Scrapers .",
     date: "2026",
-    organization: "CRINE Technology & Open Source Community",
-    category: "open-source",
-    link: "https://github.com/hul0",
-    tags: ["Open Source", "Digital Humanities", "Go", "Python"]
+    organization: "Phoenix",
+    category: "competition",
+    link: "https://panezia.vercel.app",
+    tags: ["Adversarial Noise", "Privacy", "NEXT.js", "Python"],
+    logoUrl: "/images/phoenix-club-logo.jpeg",
   },
   {
-    id: "achievement-2",
-    title: "Hackathon Finalist & Top Builder",
-    description: "Developed innovative software solutions under strict hackathon deadlines, focusing on performance, UI/UX, and real-world utility.",
-    date: "2025",
-    organization: "University Hackathons",
+    id: "hultprize-nsec-2026",
+    title: "Most Impactful Idea",
+    description: "Secured Most Impactful Idea award at Hultprize on Campus NSEC 2026. Our project, \"PANE\" stood out among 12+ teams for its innovative approach to privacy and protection of images from AI Scrapers.",
+    date: "2026",
+    organization: "Hultprize on Campus NSEC",
+    category: "competition",
+    tags: ["Hackathon", "AI", "Startup"],
+    logoUrl: "/images/hult-prize-on-campus-nsec-logo.jpg"
+  },
+  {
+    id: "what-the-hack-2026",
+    title: "2nd Runner Ups",
+    description: "Secured 3rd place (2nd Runner-Up) at WhatTheHack by GDG On Campus NSEC.",
+    date: "2026",
+    organization: "GDG on Campus NSEC",
     category: "hackathon",
-    tags: ["Hackathon", "Full Stack", "React", "Node.js"]
+    tags: ["Hackathon", "AI", "Cybersecurity"],
+    logoUrl: "/images/gdg-oc-nsec-logo.jpg"
   }
 ];
 

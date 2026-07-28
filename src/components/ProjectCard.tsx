@@ -132,7 +132,7 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
             <video
               src={getVideoSource(project.video)!}
               poster={project.image}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               controls
               playsInline
               autoPlay
@@ -147,7 +147,7 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
               alt={project.title}
               width={1200}
               height={900}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, (max-width: 1200px) 70vw, 60vw"
               quality={95}
               priority

@@ -4,6 +4,7 @@ import { Project } from '@/types/project'
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 import { Badge } from './ui/badge';
 import Markdown from "react-markdown";
 import { useState } from 'react';
@@ -65,7 +66,7 @@ return (
             key={project.id}
             src={videoSource}
             poster={project.image}
-            className="w-full h-full rounded-md object-cover transition-transform duration-300 group-has-hover:group-hover/item:scale-105"
+            className="w-full h-full rounded-md object-contain transition-transform duration-300 group-has-hover:group-hover/item:scale-105"
             playsInline
             autoPlay
             muted
@@ -78,7 +79,7 @@ return (
             alt={`${project.title} project cover`}
             width={1200}
             height={900}
-            className="rounded-md w-full h-full object-cover transition-transform duration-300 group-has-hover:group-hover/item:scale-105"
+            className="rounded-md w-full h-full object-contain transition-transform duration-300 group-has-hover:group-hover/item:scale-105"
             style={{ color: 'transparent' }}
             sizes="(max-width: 640px) 384px, (max-width: 768px) 50vw, (max-width: 1024px) 50vw, 317px"
             quality={75}
@@ -141,20 +142,34 @@ return (
               </time>
             )}
           </div>
-          {project.liveLink ? (
-            <Link
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 mt-0.5 inline-flex rounded-full text-black/30 transition-colors duration-300 hover:text-black dark:text-white/30 dark:hover:text-white group-has-hover:group-hover/item:text-black/60 dark:group-has-hover:group-hover/item:text-white/60"
-              aria-label={`Open live site for ${project.title}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          ) : (
-            <ArrowUpRight className="h-4 w-4 shrink-0 mt-0.5 text-black/30 dark:text-white/30 transition-colors duration-300 group-has-hover:group-hover/item:text-black/60 dark:group-has-hover:group-hover/item:text-white/60" />
-          )}
+          <div className="flex items-center gap-1.5 shrink-0 mt-0.5">
+            {project.githubLink && (
+              <Link
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-full text-black/30 transition-colors duration-300 hover:text-black dark:text-white/30 dark:hover:text-white group-has-hover:group-hover/item:text-black/60 dark:group-has-hover:group-hover/item:text-white/60"
+                aria-label={`Open GitHub repository for ${project.title}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <FaGithub className="h-4 w-4" />
+              </Link>
+            )}
+            {project.liveLink ? (
+              <Link
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-full text-black/30 transition-colors duration-300 hover:text-black dark:text-white/30 dark:hover:text-white group-has-hover:group-hover/item:text-black/60 dark:group-has-hover:group-hover/item:text-white/60"
+                aria-label={`Open live site for ${project.title}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            ) : !project.githubLink && (
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-black/30 dark:text-white/30 transition-colors duration-300 group-has-hover:group-hover/item:text-black/60 dark:group-has-hover:group-hover/item:text-white/60" />
+            )}
+          </div>
         </div>
 
         {project.description && (

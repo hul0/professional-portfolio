@@ -4,10 +4,10 @@ export type { BlogPost };
 
 export const blogsConfig: BlogPost[] = [
   {
-    id: 'ssh-server-guide',
-    title: 'How to SSH Into Your Server (The Right Way) A Beginner-Friendly Guide with Pro Tips',
-    readTime: '3 min read',
-    externalUrl: 'https://medium.com/@code_kartik/how-to-ssh-into-your-server-the-right-way-a-beginner-friendly-guide-with-pro-tips-cbd0e8855c9a'
+    id: 'the-opsec-problem-with-javascript',
+    title: 'The OPSEC Problem With JavaScript: Fingerprinting, Exploits & Browser Security',
+    readTime: '15 min read',
+    externalUrl: 'https://dev.to/hul0/the-opsec-problem-with-javascript-fingerprinting-exploits-browser-security-2f6f'
   }
 ];
 
