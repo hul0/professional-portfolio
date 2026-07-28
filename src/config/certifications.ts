@@ -12,11 +12,23 @@ export interface CertificationItem {
 
 export const certificationsConfig: CertificationItem[] = [
   {
-    id: "cert-1",
-    title: "Cybersecurity & Network Security Fundamentals",
-    issuer: "Coursera / Educational Provider",
+    id: "intro-to-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Network Academy",
+    logoUrl: "/badges/intro-to-cyber.png",
     issueDate: "2025",
-    credentialUrl: "https://example.com",
-    skills: ["Cybersecurity", "Network Security", "Linux"]
+    credentialUrl: "https://www.credly.com/badges/9375593c-39aa-4cd0-9dcf-99125b7cea32",
+    skills: ["Cybersecurity", "Network Security", "Security Principles", "Data Protection"],
+    imageUrl: "/certificates/cisco-introduction-to-cybersecurity.jpg"
+  },
+  {
+    id: "cisco-ethical-hacker",
+    title: "Ethical Hacker",
+    issuer: "Cisco Network Academy",
+    logoUrl: "/badges/cisco-ethical-hacker.png",
+    issueDate: "2025",
+    credentialUrl: "https://www.credly.com/badges/3fe9f5e2-8f1d-4237-a229-18655b4c3417",
+    skills: ["Ethical Hacking", "Penetration Testing", "Reconnaissance", "Vulnerability Assessment", "Social Engineering", "Web Application Pentesting", "Network Pentesting", "Wireless Pentesting", "Report Writing"],
+    imageUrl: "/certificates/cisco-ethical-hacker.jpg"
   }
 ];

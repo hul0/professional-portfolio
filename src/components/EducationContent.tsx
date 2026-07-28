@@ -33,14 +33,14 @@ export default function EducationContent({
           <div key={itemKey} className="rounded-lg p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-neutral-200/50 dark:bg-neutral-800/50 p-1 flex items-center justify-center shrink-0">
                   {(edu.imageUrl || edu.logoUrl) ? (
                     <Image 
                       src={(edu.imageUrl || edu.logoUrl)!} 
                       alt={edu.institution}
                       width={48}
                       height={48}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                       unoptimized
                     />
                   ) : (

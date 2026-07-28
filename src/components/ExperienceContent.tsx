@@ -32,14 +32,14 @@ export default function ExperienceContent({
           <div key={exp.company} className="rounded-lg p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-neutral-200/50 dark:bg-neutral-800/50 p-1 flex items-center justify-center shrink-0">
                   {exp.logoUrl ? (
                     <Image 
                       src={exp.logoUrl} 
                       alt={exp.company}
                       width={48}
                       height={48}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   ) : (
                     <span className="text-sm sm:text-lg font-medium dark:text-white text-black">
