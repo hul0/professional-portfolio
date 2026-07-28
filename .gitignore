@@ -37,3 +37,5 @@ next-env.d.ts
 
 # next-video
 public/_next-video
+
+pnpm-lock.yaml
