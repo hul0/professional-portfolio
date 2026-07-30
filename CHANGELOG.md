@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-07-31
+
+### Added
+- Created [`DESIGN.md`](/DESIGN.md) document detailing the project's visual identity, Tailwind CSS v4 design tokens, exact CSS keyframes & snippets, typography specifications, UI component mechanics (`DiagonalPattern`, `NeumorphButton`, `GradualBlur`, `SpotifyPlayer`), and complete UX flow Mermaid diagrams.
+- Created [`UNIVERSAL_DESIGN.md`](/UNIVERSAL_DESIGN.md) universal design system specification enabling any web project (SaaS apps, dashboards, marketing pages, content platforms, tools) to adopt this Tailwind CSS v4 + shadcn/ui aesthetic architecture.
+
 ## [1.0.0] - 2026-07-30
 
 ### Added
