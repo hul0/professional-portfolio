@@ -1,7 +1,8 @@
 'use client';
 
 import Image from "next/image";
-import { FaGithub, FaLinkedin, FaPaperclip, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaPaperclip, FaXTwitter, FaDev } from "react-icons/fa6";
+import { SiTryhackme, SiLeetcode } from "react-icons/si";
 import { IoMdMail } from "react-icons/io";
 import NeumorphButton from "./NeumorphButton";
 import { Tooltip } from "./ui/tooltip-card";
@@ -79,6 +80,78 @@ export default function Reachout({
                   <FaGithub className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     GitHub
+                  </span>
+                </NeumorphButton>
+              </Tooltip>
+            </a>
+          )}
+
+          {socialLinks.tryhackme && (
+            <a
+              className="touch-manipulation active:opacity-75"
+              href={socialLinks.tryhackme}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                WebkitTapHighlightColor: "transparent",
+                WebkitTouchCallout: "none",
+                WebkitUserSelect: "none",
+                userSelect: "none",
+              }}
+            >
+              <Tooltip content="TryHackMe Profile (hulo)" padded>
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <SiTryhackme className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    TryHackMe
+                  </span>
+                </NeumorphButton>
+              </Tooltip>
+            </a>
+          )}
+
+          {socialLinks.leetcode && (
+            <a
+              className="touch-manipulation active:opacity-75"
+              href={socialLinks.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                WebkitTapHighlightColor: "transparent",
+                WebkitTouchCallout: "none",
+                WebkitUserSelect: "none",
+                userSelect: "none",
+              }}
+            >
+              <Tooltip content="LeetCode Profile (hul0)" padded>
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <SiLeetcode className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    LeetCode
+                  </span>
+                </NeumorphButton>
+              </Tooltip>
+            </a>
+          )}
+
+          {socialLinks.devto && (
+            <a
+              className="touch-manipulation active:opacity-75"
+              href={socialLinks.devto}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                WebkitTapHighlightColor: "transparent",
+                WebkitTouchCallout: "none",
+                WebkitUserSelect: "none",
+                userSelect: "none",
+              }}
+            >
+              <Tooltip content="Dev.to Articles (@hul0)" padded>
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                  <FaDev className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
+                    Dev.to
                   </span>
                 </NeumorphButton>
               </Tooltip>

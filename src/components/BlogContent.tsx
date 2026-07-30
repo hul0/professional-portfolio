@@ -1,4 +1,5 @@
 import { FC } from 'react'
+import Image from 'next/image'
 import { BlogPost } from '@/types/blog'
 import ReactMarkdown from 'react-markdown'
 
@@ -28,6 +29,18 @@ export const BlogContent: FC<BlogContentProps> = ({ blog }) => {
                 {tag}
               </span>
             ))}
+          </div>
+        )}
+        {blog.coverImage && (
+          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mt-6 border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
+            <Image
+              src={blog.coverImage}
+              alt={blog.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+              loading="lazy"
+            />
           </div>
         )}
       </header>

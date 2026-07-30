@@ -1,6 +1,7 @@
 'use client';
 
-import { FaLinkedin, FaXTwitter, FaGithub, FaPaperclip } from "react-icons/fa6";
+import { FaLinkedin, FaXTwitter, FaGithub, FaPaperclip, FaDev } from "react-icons/fa6";
+import { SiTryhackme, SiLeetcode } from "react-icons/si";
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import * as React from 'react';
@@ -56,7 +57,7 @@ export default function ProfileHeader({
             {age} • {title}
           </p>
         </div>
-        <div className="flex justify-start gap-1 sm:gap-2 mt-3 sm:mt-0 px-0">
+        <div className="flex justify-start flex-wrap gap-1 sm:gap-2 mt-3 sm:mt-0 px-0">
           {socialLinks.github && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -79,6 +80,81 @@ export default function ProfileHeader({
               </TooltipTrigger>
               <TooltipContent>
                 GitHub
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {socialLinks.tryhackme && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a 
+                  className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8" 
+                  href={socialLinks.tryhackme} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ 
+                    WebkitTapHighlightColor: 'transparent',
+                    WebkitTouchCallout: 'none',
+                    WebkitUserSelect: 'none',
+                    userSelect: 'none'
+                  }}
+                >
+                  <NeumorphButton className="flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8 rounded-full">
+                    <SiTryhackme className="text-[15px] sm:text-[15px] text-black/75 dark:text-white/80" />
+                  </NeumorphButton>
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                TryHackMe
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {socialLinks.leetcode && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a 
+                  className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8" 
+                  href={socialLinks.leetcode} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ 
+                    WebkitTapHighlightColor: 'transparent',
+                    WebkitTouchCallout: 'none',
+                    WebkitUserSelect: 'none',
+                    userSelect: 'none'
+                  }}
+                >
+                  <NeumorphButton className="flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8 rounded-full">
+                    <SiLeetcode className="text-[15px] sm:text-[15px] text-black/75 dark:text-white/80" />
+                  </NeumorphButton>
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                LeetCode
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {socialLinks.devto && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a 
+                  className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8" 
+                  href={socialLinks.devto} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ 
+                    WebkitTapHighlightColor: 'transparent',
+                    WebkitTouchCallout: 'none',
+                    WebkitUserSelect: 'none',
+                    userSelect: 'none'
+                  }}
+                >
+                  <NeumorphButton className="flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8 rounded-full">
+                    <FaDev className="text-[16px] sm:text-[16px] text-black/75 dark:text-white/80" />
+                  </NeumorphButton>
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                Dev.to
               </TooltipContent>
             </Tooltip>
           )}
@@ -107,31 +183,6 @@ export default function ProfileHeader({
               </TooltipContent>
             </Tooltip>
           )}
-          {socialLinks.resume && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <a 
-                  className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8" 
-                  href={socialLinks.resume} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={{ 
-                    WebkitTapHighlightColor: 'transparent',
-                    WebkitTouchCallout: 'none',
-                    WebkitUserSelect: 'none',
-                    userSelect: 'none'
-                  }}
-                >
-                  <NeumorphButton className="flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8 rounded-full">
-                    <FaPaperclip className="text-[16px] sm:text-[16px] text-black/75 dark:text-white/80" />
-                  </NeumorphButton>
-                </a>
-              </TooltipTrigger>
-              <TooltipContent>
-                Resume
-              </TooltipContent>
-            </Tooltip>
-          )}
           {socialLinks.linkedin && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -154,6 +205,31 @@ export default function ProfileHeader({
               </TooltipTrigger>
               <TooltipContent>
                 LinkedIn
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {socialLinks.resume && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a 
+                  className="touch-manipulation active:opacity-75 flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8" 
+                  href={socialLinks.resume} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ 
+                    WebkitTapHighlightColor: 'transparent',
+                    WebkitTouchCallout: 'none',
+                    WebkitUserSelect: 'none',
+                    userSelect: 'none'
+                  }}
+                >
+                  <NeumorphButton className="flex items-center justify-center w-8 h-8 sm:w-8 sm:h-8 rounded-full">
+                    <FaPaperclip className="text-[16px] sm:text-[16px] text-black/75 dark:text-white/80" />
+                  </NeumorphButton>
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                Resume
               </TooltipContent>
             </Tooltip>
           )}

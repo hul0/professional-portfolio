@@ -10,6 +10,7 @@ import SectionBorder from './SectionBorder';
 import ExperienceContent from './ExperienceContent';
 import EducationContent from './EducationContent';
 import CertificationsContent from './CertificationsContent';
+import TryHackMeSection from './TryHackMeSection';
 import { AchievementCard } from './AchievementCard';
 import Reachout from './Reachout';
 import CallToAction from './CallToAction';
@@ -22,8 +23,29 @@ import { BlogCard } from './BlogCard';
 import NeumorphButton from './NeumorphButton';
 import SpotifyPlayer from './SpotifyPlayer';
 
-export default function NewHeroSection() {
+import { useState, useEffect } from 'react';
+import { BlogPost } from '@/types/blog';
+
+interface HomeContentProps {
+  blogs?: BlogPost[];
+}
+
+export default function NewHeroSection({ blogs: initialBlogs }: HomeContentProps = {}) {
   const authorHandle = `@${siteConfig.author.handle}`;
+  const [blogsList, setBlogsList] = useState<BlogPost[]>(initialBlogs && initialBlogs.length > 0 ? initialBlogs : blogsConfig);
+
+  useEffect(() => {
+    if (!initialBlogs || initialBlogs.length === 0) {
+      fetch('/api/blogs')
+        .then((res) => res.json())
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            setBlogsList(data);
+          }
+        })
+        .catch(() => { });
+    }
+  }, [initialBlogs]);
 
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
@@ -31,19 +53,19 @@ export default function NewHeroSection() {
         {/* Diagonal Patterns */}
         <DiagonalPattern side="left" />
         <DiagonalPattern side="right" />
-        
+
         {/* Main Content */}
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
           {/* Banner Section */}
           <Reveal delay={0.1}>
             <BannerSection />
           </Reveal>
-          
+
           {/* Profile Header */}
           <Reveal delay={0.2}>
             <ProfileHeader />
           </Reveal>
-          
+
           {/* Content Prose */}
           <div className="prose dark:prose-invert max-w-none">
             <div className="text-base">
@@ -57,11 +79,11 @@ export default function NewHeroSection() {
                   <div></div>
                 </ContentSection>
               </Reveal>
-              
+
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-6" />
               </Reveal>
-              
+
               {/* About Section */}
               <Reveal delay={0.1}>
                 <ContentSection className="pb-6 sm:pb-8 pt-4 sm:pt-6 px-2 sm:px-0">
@@ -124,6 +146,15 @@ export default function NewHeroSection() {
                 <SectionBorder className="mt-4" />
               </Reveal>
 
+              {/* TryHackMe Section */}
+              <Reveal delay={0.1}>
+                <TryHackMeSection username="hulo" />
+              </Reveal>
+
+              <Reveal delay={0.05}>
+                <SectionBorder className="mt-4" />
+              </Reveal>
+
               {/* Achievements Section */}
               <Reveal delay={0.1}>
                 <div className="sm:px-12 py-2">
@@ -149,7 +180,7 @@ export default function NewHeroSection() {
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-4" />
               </Reveal>
-              
+
               {/* Proof of Work */}
               <Reveal delay={0.1}>
                 <div className="sm:px-12 py-2">
@@ -177,7 +208,7 @@ export default function NewHeroSection() {
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-0 pt-0" />
               </Reveal>
-              
+
               {/* GitHub Contributions */}
               <Reveal delay={0.1}>
                 <div className="sm:px-12 px-0 mt-4">
@@ -193,11 +224,11 @@ export default function NewHeroSection() {
                   </div>
                 </div>
               </Reveal>
-              
+
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-0 pt-0" />
               </Reveal>
-              
+
               {/* Tech Stack Section */}
               <Reveal delay={0.1}>
                 <div className="sm:px-12 mt-4 sm:mt-6 mb-4 sm:mb-6">
@@ -206,7 +237,7 @@ export default function NewHeroSection() {
                   </div>
                 </div>
               </Reveal>
-              
+
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-0 pt-0" />
               </Reveal>
@@ -218,8 +249,8 @@ export default function NewHeroSection() {
                     <h2 className="text-base sm:text-xl opacity-50 font-[family-name:var(--font-instrument-serif)]">Curated Reads</h2>
                   </div>
                   <div className="px-4">
-                    <div className="space-y-0 group">
-                      {blogsConfig.slice(0, 3).map((blog) => (
+                    <div className="space-y-0">
+                      {blogsList.slice(0, 3).map((blog) => (
                         <BlogCard key={blog.id} blog={blog} />
                       ))}
                     </div>
@@ -234,7 +265,7 @@ export default function NewHeroSection() {
                   </div>
                 </div>
               </Reveal>
-              
+
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-0 pt-0" />
               </Reveal>
@@ -245,11 +276,11 @@ export default function NewHeroSection() {
                   <CallToAction />
                 </div>
               </Reveal>
-              
+
               <Reveal delay={0.05}>
                 <SectionBorder className="mt-0 pt-0" />
               </Reveal>
-              
+
               {/* Reachout Section */}
               <Reveal delay={0.1}>
                 <div className="mt-4 sm:mt-6">

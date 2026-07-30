@@ -1,13 +1,11 @@
-'use client'
+import NewHeroSection from "@/components/HomeContent";
+import { fetchDevToArticles } from "@/lib/devto";
 
-import OnekoCat from "@/components/OnekoCat"
-import NewHeroSection from "@/components/HomeContent"
-
-export default function Home() {
+export default async function Home() {
+  const blogs = await fetchDevToArticles();
   return (
-      <div>
-        {/* <OnekoCat /> */}
-        <NewHeroSection />
-      </div>
+    <div>
+      <NewHeroSection blogs={blogs} />
+    </div>
   );
 }

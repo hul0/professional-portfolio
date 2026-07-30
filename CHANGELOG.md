@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-07-30
+
+### Added
+- Added `TryHackMeSection` component (`src/components/TryHackMeSection.tsx`) displaying TryHackMe profile, badge, and cybersecurity stats (`hulo`).
+- Extended `SocialLinksConfig` (`src/config/social.ts`) with `tryhackme`, `leetcode`, and `devto` profile links.
+- Added TryHackMe, LeetCode, and Dev.to interactive button items across `ProfileHeader.tsx` and `Reachout.tsx`.
+- Added `coverImage` field to `BlogPost` type (`src/types/blog.ts`) and mapped Dev.to `cover_image`/`social_image` in `src/lib/devto.ts`.
+- Integrated Dev.to / Forem API client (`src/lib/devto.ts`) supporting `DEV_COMMUNITY_API_KEY` authentication for dynamic article fetching.
+- Added `/api/blogs` API route handler (`src/app/api/blogs/route.ts`) to serve dynamic blog posts to client components.
+- Added `.env` and `.env.example` configurations for `DEV_COMMUNITY_API_KEY`.
+
+### Changed
+- Updated `BlogCard` and `BlogContent` to render Next.js optimized, lazy-loaded cover image previews (`next/image` with `loading="lazy"`).
+- Refactored `BlogsPage` (`src/app/blogs/page.tsx`), single article view (`src/app/blogs/[id]/page.tsx`), and home page (`src/app/page.tsx`) to dynamically render articles fetched from Dev.to API.
+- Enhanced blog listings (`BlogCard.tsx`) to display publication dates, preview descriptions, read time metadata, and tech topic tags alongside blog titles.
+### Fixed
+- Fixed CSS issue where hovering a blog card dimmed out sibling cards (`group-has-hover:opacity-40`). Replaced with clean individual card hover states (`BlogCard.tsx`).
+
 ## [0.1.0] - 2026-07-28
 
 ### Added
@@ -32,7 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Connected all components to configuration-driven data stores.
 
 ### Fixed
+- Fixed `packages field missing or empty` build error on Cloudflare Pages by declaring workspace package paths in `pnpm-workspace.yaml`.
 - Resolved `Uncaught Error: Invalid src prop` on `next/image` for `cdn.simpleicons.org` and external hostnames.
 - Fixed Next.js 16 deprecated `eslint` option in `next.config.ts`.
 - Fixed `react-github-calendar` module export compatibility in `GitHubContributions.tsx`.
 - Corrected all hardcoded legacy author metadata across all page routes and dynamic metadata functions.
+

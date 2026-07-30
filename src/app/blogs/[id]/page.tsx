@@ -1,4 +1,5 @@
-import { getBlogById, siteConfig } from '@/config';
+import { siteConfig } from '@/config';
+import { fetchDevToArticleById } from '@/lib/devto';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import BlogPostClient from '@/components/BlogPostClient';
@@ -9,7 +10,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const blog = getBlogById(id);
+  const blog = await fetchDevToArticleById(id);
   
   if (!blog) {
     return {
@@ -19,23 +20,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   return {
     title: `${blog.title} | ${siteConfig.author.name}`,
-    description: blog.title,
+    description: blog.description || blog.title,
     openGraph: {
       title: blog.title,
-      description: blog.title,
+      description: blog.description || blog.title,
       type: 'article',
     },
     twitter: {
       card: 'summary_large_image',
       title: blog.title,
-      description: blog.title,
+      description: blog.description || blog.title,
     }
   };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { id } = await params;
-  const blog = getBlogById(id);
+  const blog = await fetchDevToArticleById(id);
   
   if (!blog) {
     notFound();
