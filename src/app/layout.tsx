@@ -5,8 +5,10 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollToTop } from "@/components/ui/ScrollAnimations";
 import GradualBlur from "@/components/GradualBlur";
+import OnekoCat from "@/components/OnekoCat";
+import SnowOverlay from "@/components/SnowOverlay";
 import { Analytics } from "@vercel/analytics/react";
-import { siteConfig, profileConfig } from '@/config';
+import { siteConfig, profileConfig, socialLinksConfig } from '@/config';
 
 const hkGrotesk = Hanken_Grotesk({
   weight: ['400'],
@@ -34,12 +36,31 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
   creator: siteConfig.author.name,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
-    icon: profileConfig.profileImage,
+    icon: [
+      { url: profileConfig.profileImage, type: 'image/webp' },
+      { url: profileConfig.profileImageFallback, type: 'image/jpeg' },
+    ],
   },
   openGraph: {
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
     locale: 'en_US',
     type: 'website',
     images: [{
@@ -64,23 +85,77 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sameAsLinks = [
+    socialLinksConfig.github,
+    socialLinksConfig.linkedin,
+    socialLinksConfig.tryhackme,
+    socialLinksConfig.leetcode,
+    socialLinksConfig.devto,
+  ].filter((url): url is string => Boolean(url));
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: siteConfig.author.name,
-    url: siteConfig.siteUrl,
-    sameAs: [
-      siteConfig.author.url,
-      `https://x.com/${siteConfig.author.handle}`,
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${siteConfig.siteUrl}/#person`,
+        name: siteConfig.author.name,
+        alternateName: siteConfig.author.handle,
+        url: siteConfig.siteUrl,
+        image: `${siteConfig.siteUrl}${profileConfig.profileImage}`,
+        sameAs: sameAsLinks,
+        jobTitle: siteConfig.author.bio,
+        description: siteConfig.description,
+        email: siteConfig.author.email,
+        worksFor: {
+          '@type': 'Organization',
+          name: 'CRINE',
+          url: 'https://www.crine.in/',
+        },
+        memberOf: [
+          {
+            '@type': 'Organization',
+            name: 'GDGoC Netaji Subhash Engineering College',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Cybernix Wing, Phoenix',
+          },
+        ],
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Netaji Subhash Engineering College',
+        },
+        knowsAbout: [
+          'Cybersecurity',
+          'Penetration Testing',
+          'Web Application Security',
+          'Capture The Flag (CTF)',
+          'Network Defense',
+          'Full-Stack Development',
+          'Next.js',
+          'TypeScript',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteConfig.siteUrl}/#website`,
+        url: siteConfig.siteUrl,
+        name: siteConfig.name,
+        description: siteConfig.description,
+        publisher: {
+          '@id': `${siteConfig.siteUrl}/#person`,
+        },
+        inLanguage: 'en-US',
+      },
     ],
-    jobTitle: siteConfig.author.bio,
-    email: siteConfig.author.email,
   };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href={profileConfig.profileImage} />
+        <link rel="icon" href={profileConfig.profileImage} type="image/webp" />
+        <link rel="alternate icon" href={profileConfig.profileImageFallback} type="image/jpeg" />
 
         <script
           type="application/ld+json"
@@ -97,6 +172,8 @@ export default function RootLayout({
           <div className="relative z-10">
             {children}
           </div>
+          <OnekoCat />
+          <SnowOverlay />
           <GradualBlur
             position="bottom"
             height="5rem"

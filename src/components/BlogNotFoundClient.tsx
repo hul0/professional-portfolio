@@ -1,13 +1,11 @@
 'use client'
 
 import Link from "next/link"
-import OnekoCat from "@/components/OnekoCat"
 import { ModeToggle } from '@/components/theme-toggle'
 
 export default function BlogNotFoundClient() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 sm:px-6">
-      <OnekoCat />
       <div className="flex justify-end p-4 absolute top-0 right-0">
         <ModeToggle />
       </div>

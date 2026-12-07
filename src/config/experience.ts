@@ -10,18 +10,25 @@ export interface ExperienceItem {
 
 export const experienceConfig: ExperienceItem[] = [
   {
-    company: "Forge IT Systems",
-    position: "Full-Stack Developer Intern",
-    duration: "May 2026 – Present",
-    description: "Contributing to building scalable web solutions for Forge IT Systems, with a focus on leveraging emerging technologies to enhance performance and functionality.",
+    company: "GDGoC Netaji Subhash Engineering College",
+    position: "Cybersecurity Lead",
+    duration: "December 2026 – Present",
+    description:
+      "Leading cybersecurity initiatives, hands-on security sessions, and peer learning at Google Developer Groups on Campus (NSEC).",
+    logoUrl: "/images/gdg-oc-nsec-logo.jpg",
+  },
+  {
+    company: "Cybernix Wing, Phoenix",
+    position: "Wing Co-ordinator",
+    duration: "September 2026 – Present",
+    description:
+      "Co-coordinating the Cybernix wing of Phoenix, collaborating with the team to organize technical events, workshops, and community-driven engineering initiatives.",
     achievements: [
-      "Developed and maintained production web applications using Next.js, Tailwind CSS, FastAPI, and PostgreSQL.",
-      "Worked across three web applications, implementing features, modifying pages, and delivering UX improvements.",
-      "Identified and resolved critical bugs, security vulnerabilities, and application stability issues.",
-      "Maintained and optimized existing codebases through debugging, performance improvements, and ongoing enhancements."
+      "Collaborated with the wing team to organize a hackathon, a UI/UX competition, and a competitive programming contest.",
+      "Co-organized a blockchain seminar and 3 online technical workshops.",
+      "Contributed alongside the team to building Cybernix Nexus, a competitive programming tracker website.",
     ],
-    href: "https://www.forgeitsystems.com/",
-    logoUrl: "images/forge-it-systems.svg",
+    logoUrl: "/images/phoenix-club-logo.jpeg",
   },
   {
     company: "CRINE",
@@ -37,6 +44,20 @@ export const experienceConfig: ExperienceItem[] = [
     ],
     href: "https://www.crine.in/",
     logoUrl: "https://www.crine.in/crine-logo.svg",
+  },
+  {
+    company: "Forge IT Systems",
+    position: "Full-Stack Developer Intern",
+    duration: "May 2026 – September 2026",
+    description: "Contributed to building scalable web solutions for Forge IT Systems, with a focus on leveraging emerging technologies to enhance performance and functionality.",
+    achievements: [
+      "Developed and maintained production web applications using Next.js, Tailwind CSS, FastAPI, and PostgreSQL.",
+      "Worked across three web applications, implementing features, modifying pages, and delivering UX improvements.",
+      "Identified and resolved critical bugs, security vulnerabilities, and application stability issues.",
+      "Maintained and optimized existing codebases through debugging, performance improvements, and ongoing enhancements."
+    ],
+    href: "https://www.forgeitsystems.com/",
+    logoUrl: "images/forge-it-systems.svg",
   },
   {
     company: "Crumbs O' Bliss",

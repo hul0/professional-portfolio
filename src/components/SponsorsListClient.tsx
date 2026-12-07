@@ -1,6 +1,5 @@
 'use client'
 
-import OnekoCat from '@/components/OnekoCat'
 import SponsorShowcase from '@/components/SponsorShowcase'
 import SponsorButton from '@/components/SponsorButton'
 import FadeIn from '@/components/FadeIn'
@@ -15,7 +14,6 @@ interface SponsorsListClientProps {
 export default function SponsorsListClient({ sponsors }: SponsorsListClientProps) {
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
-      <OnekoCat />
       <div className="relative mx-auto max-w-4xl min-h-screen">
         <DiagonalPattern side="left" topOffset="0" />
         <DiagonalPattern side="right" topOffset="0" />

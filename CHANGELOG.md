@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-07
+
+### Added
+- Added web app manifest (`src/app/manifest.ts`) and per-page `SoftwareApplication`, `BlogPosting`, and `BreadcrumbList` JSON-LD structured data on project and blog detail routes.
+- Added global, theme-aware ambient snow particles (`SnowOverlay.tsx` using `react-snowfall`) mounted in `src/app/layout.tsx` and configured via `siteConfig.snow` in `src/config/site.ts`, respecting `prefers-reduced-motion`.
+
+### Changed
+- Improved SEO across `src/config/site.ts`, `src/app/layout.tsx`, and all page routes with cybersecurity-first metadata, canonical URLs, enhanced `robots` directives, Open Graph/Twitter tags, and a rich `Person` + `WebSite` JSON-LD `@graph`.
+- Updated `src/config/experience.ts`: marked Forge IT Systems internship as ended in September 2026, and added `Wing Co-ordinator` at Cybernix Wing, Phoenix (September 2026 – Present) and `Cybersecurity Lead` at GDGoC Netaji Subhash Engineering College (December 2026 – Present).
+- Updated profile picture across the site (`src/config/profile.ts`, `CallToAction.tsx`, `ProfileHeader.tsx`, `layout.tsx`) to use `/images/rupamghosh.webp` with `/images/rupamghosh.jpeg` fallback instead of `/images/hulo-pfp.webp`.
+- Moved `OnekoCat` from individual subpage client components into `src/app/layout.tsx` so it is active globally across every route, including the homepage.
+- Replaced the static TryHackMe S3 badge image in `TryHackMeSection.tsx` with the dynamic auto-updating TryHackMe banner script (`tryhackmeBadgeScriptUrl` configured in `src/config/social.ts`).
+
 ## [1.1.0] - 2026-07-31
 
 ### Added

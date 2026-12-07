@@ -1,18 +1,45 @@
 'use client';
 
-import Image from 'next/image';
+import { useState } from 'react';
 import Link from 'next/link';
 import { SiTryhackme } from 'react-icons/si';
-import { ExternalLink, ShieldAlert, Award, Terminal } from 'lucide-react';
+import { ExternalLink, ShieldAlert } from 'lucide-react';
+import { socialLinksConfig } from '@/config';
 import NeumorphButton from './NeumorphButton';
 
 interface TryHackMeSectionProps {
   username?: string;
+  badgeScriptUrl?: string;
 }
 
-export default function TryHackMeSection({ username = 'hulo' }: TryHackMeSectionProps) {
+export default function TryHackMeSection({
+  username = 'hulo',
+  badgeScriptUrl = socialLinksConfig.tryhackmeBadgeScriptUrl,
+}: TryHackMeSectionProps) {
   const profileUrl = `https://tryhackme.com/p/${username}`;
-  const badgeImageUrl = `https://tryhackme-badges.s3.amazonaws.com/${username}.png`;
+  const [iframeHeight, setIframeHeight] = useState(100);
+
+  const safeScriptUrl = badgeScriptUrl?.replace(/"/g, '&quot;');
+  const badgeSrcDoc = safeScriptUrl
+    ? `<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base target="_blank" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="${safeScriptUrl}"></script>
+  </body>
+</html>`
+    : undefined;
 
   return (
     <div className="sm:px-12 py-2">
@@ -37,17 +64,33 @@ export default function TryHackMeSection({ username = 'hulo' }: TryHackMeSection
       <div className="px-4">
         <div className="rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-xs p-4 sm:p-6 transition-colors duration-200 hover:border-neutral-300 dark:hover:border-neutral-700">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            {/* Profile badge image */}
-            <div className="relative w-full md:w-auto max-w-[360px] aspect-[360/100] min-h-[90px] rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-              <Image
-                src={badgeImageUrl}
-                alt={`TryHackMe badge for ${username}`}
-                width={360}
-                height={90}
-                className="w-full h-auto object-contain max-h-[80px]"
-                unoptimized
-              />
-            </div>
+            {/* Auto-updating TryHackMe banner */}
+            {badgeSrcDoc && (
+              <div className="relative w-full md:w-[360px] shrink-0 flex items-center justify-center rounded-lg overflow-hidden">
+                <iframe
+                  srcDoc={badgeSrcDoc}
+                  title={`TryHackMe banner for ${username}`}
+                  className="w-full border-0 overflow-hidden bg-transparent"
+                  style={{ height: `${iframeHeight}px` }}
+                  scrolling="no"
+                  onLoad={(e) => {
+                    const doc = e.currentTarget.contentDocument;
+                    if (!doc?.body) return;
+
+                    const updateHeight = () => {
+                      const nextHeight = doc.body.scrollHeight;
+                      if (nextHeight > 0) {
+                        setIframeHeight(nextHeight);
+                      }
+                    };
+
+                    updateHeight();
+                    const observer = new ResizeObserver(updateHeight);
+                    observer.observe(doc.body);
+                  }}
+                />
+              </div>
+            )}
 
             {/* Content summary */}
             <div className="flex-1 flex flex-col gap-3 text-left w-full">

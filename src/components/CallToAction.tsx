@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { profileConfig } from '@/config'
 import NeumorphButton from './NeumorphButton'
 
 interface CallToActionProps {
@@ -12,7 +13,7 @@ interface CallToActionProps {
 }
 
 export default function CallToAction({
-  profileImage = "/images/hulo-pfp.webp",
+  profileImage = profileConfig.profileImage,
   profileAlt = "Profile",
   linkText = "Contact me",
   linkUrl = "mailto:hulo@crine.in",

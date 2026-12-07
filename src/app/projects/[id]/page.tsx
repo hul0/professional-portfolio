@@ -18,20 +18,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   
+  const ogImages = project.image ? [{ url: project.image, alt: project.title }] : undefined;
+
   return {
-    title: `${project.title} | ${siteConfig.author.name}`,
+    title: project.title,
     description: project.description,
+    keywords: project.tags,
+    alternates: {
+      canonical: `/projects/${id}`,
+    },
     openGraph: {
-      title: project.title,
+      title: `${project.title} | ${siteConfig.author.name}`,
       description: project.description,
+      url: `${siteConfig.siteUrl}/projects/${id}`,
       type: 'website',
-      images: project.image ? [{ url: project.image }] : undefined,
+      images: ogImages,
     },
     twitter: {
       card: 'summary_large_image',
-      title: project.title,
+      title: `${project.title} | ${siteConfig.author.name}`,
       description: project.description,
-    }
+      images: project.image ? [project.image] : undefined,
+    },
   };
 }
 
@@ -43,6 +51,58 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) {
     notFound();
   }
-  
-  return <ProjectDetailClient project={project} allProjects={allProjects} />;
+
+  const projectUrl = `${siteConfig.siteUrl}/projects/${id}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: project.title,
+        description: project.longDescription || project.description,
+        url: project.liveLink || projectUrl,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Web',
+        keywords: project.tags.join(', '),
+        image: project.image ? `${siteConfig.siteUrl}${project.image}` : undefined,
+        codeRepository: project.githubLink,
+        author: {
+          '@id': `${siteConfig.siteUrl}/#person`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteConfig.siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: `${siteConfig.siteUrl}/projects`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProjectDetailClient project={project} allProjects={allProjects} />
+    </>
+  );
 }

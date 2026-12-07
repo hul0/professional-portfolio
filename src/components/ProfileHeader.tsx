@@ -44,7 +44,9 @@ export default function ProfileHeader({
           className="w-24 h-24 sm:w-28 sm:h-28 relative z-10 rounded-full overflow-hidden bg-cover bg-center shrink-0"
           role="img"
           aria-label={name}
-          style={{ backgroundImage: `url("${profileImage}")` }}
+          style={{
+            backgroundImage: `url("${profileImage}"), url("${profileConfig.profileImageFallback}")`,
+          }}
         />
         <PortfolioStars />
       </div>
