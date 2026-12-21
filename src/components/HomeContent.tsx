@@ -94,7 +94,16 @@ export default function NewHeroSection({ blogs: initialBlogs }: HomeContentProps
                     I enjoy building practical software, exploring new technologies, and learning by working on real-world problems.
                   </ContentParagraph>
 
-                  <div className="mt-4 -mb-3 sm:mt-6 sm:px-0">
+                  <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-3">
+                    <Link href="/journey">
+                      <NeumorphButton className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm text-neutral-800 dark:text-white/90 hover:text-neutral-950 dark:hover:text-white">
+                        <span>Explore My 2022–2026 Journey</span>
+                        <span>→</span>
+                      </NeumorphButton>
+                    </Link>
+                  </div>
+
+                  <div className="mt-5 -mb-3 sm:mt-6 sm:px-0">
                     <SpotifyPlayer />
                   </div>
                 </ContentSection>
