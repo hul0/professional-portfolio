@@ -11,3 +11,4 @@ export * from './sponsors';
 export * from './skills';
 export * from './spotify';
 export * from './navigation';
+export * from './journey';
