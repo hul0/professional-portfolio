@@ -36,6 +36,7 @@ export default function PathModeSwitcher({
           {MODE_OPTIONS.map((option) => {
             const isActive = activeMode === option.id;
             const isCyber = option.id === 'cybersecurity';
+            const isCs = option.id === 'computer-science';
 
             return (
               <button
@@ -47,8 +48,10 @@ export default function PathModeSwitcher({
                 className={`relative pb-1 text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? isCyber
-                      ? 'text-emerald-700 dark:text-[#88CC14] font-medium'
-                      : 'text-neutral-950 dark:text-white font-medium'
+                      ? 'text-red-600 dark:text-red-400 font-medium'
+                      : isCs
+                        ? 'text-blue-600 dark:text-blue-400 font-medium'
+                        : 'text-neutral-950 dark:text-white font-medium'
                     : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200'
                 }`}
               >
@@ -59,8 +62,10 @@ export default function PathModeSwitcher({
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     className={`absolute left-0 right-0 -bottom-px h-[2px] rounded-full ${
                       isCyber
-                        ? 'bg-emerald-600 dark:bg-[#88CC14]'
-                        : 'bg-neutral-900 dark:bg-white'
+                        ? 'bg-red-600 dark:bg-red-500'
+                        : isCs
+                          ? 'bg-blue-600 dark:bg-blue-400'
+                          : 'bg-neutral-900 dark:bg-white'
                     }`}
                   />
                 )}
@@ -81,8 +86,10 @@ export default function PathModeSwitcher({
                 className={`text-[11px] sm:text-xs font-mono transition-colors cursor-pointer ${
                   isCurrent
                     ? activeMode === 'cybersecurity'
-                      ? 'text-emerald-700 dark:text-[#88CC14] font-semibold'
-                      : 'text-neutral-950 dark:text-white font-semibold'
+                      ? 'text-red-600 dark:text-red-400 font-semibold'
+                      : activeMode === 'computer-science'
+                        ? 'text-blue-600 dark:text-blue-400 font-semibold'
+                        : 'text-neutral-950 dark:text-white font-semibold'
                     : 'text-neutral-400 dark:text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
                 }`}
               >

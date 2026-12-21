@@ -75,20 +75,20 @@ export default function JourneyCard({
   return (
     <div
       ref={rowRef}
-      className="relative py-5 sm:py-7"
+      className="relative py-7 sm:py-10"
     >
       {/* Fixed Flow Node Anchor pinned directly onto the snaky SVG strand */}
       <span
         data-journey-node={milestone.path}
         aria-hidden="true"
-        className={`absolute top-8 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center rounded-full bg-background ${mobileDotLeft} ${desktopDotLeft} ${
+        className={`absolute top-10 sm:top-12 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center rounded-full bg-background ${mobileDotLeft} ${desktopDotLeft} ${
           isCyber ? 'w-4 h-4' : 'w-2.5 h-2.5'
         }`}
       >
         {isCyber ? (
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 dark:bg-[#88CC14] shadow-[0_0_10px_rgba(16,185,129,0.45)] dark:shadow-[0_0_12px_rgba(136,204,20,0.5)]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-red-600 dark:bg-red-500 shadow-[0_0_10px_rgba(220,38,38,0.45)] dark:shadow-[0_0_12px_rgba(239,68,68,0.5)]" />
         ) : (
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+          <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400" />
         )}
       </span>
 
@@ -106,8 +106,8 @@ export default function JourneyCard({
           <span
             className={
               isCyber
-                ? 'text-emerald-700 dark:text-[#88CC14] font-medium uppercase tracking-wider'
-                : 'text-neutral-500 dark:text-neutral-400 uppercase tracking-wider'
+                ? 'text-red-600 dark:text-red-400 font-medium uppercase tracking-wider'
+                : 'text-blue-600 dark:text-blue-400 font-medium uppercase tracking-wider'
             }
           >
             {isCyber ? 'Cybersecurity' : 'Computer Science'}
@@ -151,8 +151,8 @@ export default function JourneyCard({
             aria-expanded={isJournalOpen}
             className={`inline-flex items-center gap-1 text-xs transition-colors cursor-pointer ${
               isCyber
-                ? 'text-emerald-700 dark:text-[#88CC14] hover:text-emerald-900 dark:hover:text-[#b7eb57]'
-                : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
+                ? 'text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300'
+                : 'text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300'
             }`}
           >
             <span>{isJournalOpen ? 'Close journal' : 'Read journal'}</span>

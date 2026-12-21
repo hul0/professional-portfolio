@@ -85,6 +85,15 @@ export default function JourneyClient({ config }: JourneyClientProps) {
     }
   };
 
+  const visibleYears = ALL_YEARS.filter((year) =>
+    config.milestones.some(
+      (m) => m.year === year && (activeMode === 'combined' || m.path === activeMode)
+    )
+  );
+  const effectiveActiveYear = visibleYears.includes(activeYear)
+    ? activeYear
+    : (visibleYears[0] ?? 2022);
+
   return (
     <div
       className="min-h-screen transition-colors duration-300 relative"
@@ -112,13 +121,26 @@ export default function JourneyClient({ config }: JourneyClientProps) {
               <PathModeSwitcher
                 activeMode={activeMode}
                 onModeChange={setActiveMode}
-                years={ALL_YEARS}
-                activeYear={activeYear}
+                years={visibleYears}
+                activeYear={effectiveActiveYear}
                 onSelectYear={handleSelectYear}
               />
 
+              {/* Pre-2022 Childhood Origin Prologue */}
+              <div className="mt-6 mb-2 pl-3.5 border-l border-neutral-200 dark:border-neutral-800">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  {config.origin.label}
+                </p>
+                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100 mt-0.5">
+                  {config.origin.title}
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed max-w-xl">
+                  {config.origin.summary}
+                </p>
+              </div>
+
               <ParallaxTimeline
-                years={ALL_YEARS}
+                years={visibleYears}
                 milestones={config.milestones}
                 activeMode={activeMode}
               />

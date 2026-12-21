@@ -172,15 +172,15 @@ export default function ParallaxTimeline({
                 stroke="currentColor"
                 strokeWidth={1.25}
                 strokeDasharray="4 6"
-                className="text-neutral-300/60 dark:text-neutral-700/60"
+                className="text-blue-500/20 dark:text-blue-400/20"
               />
               <motion.path
                 d={svgPaths.csPath}
                 stroke="currentColor"
-                strokeWidth={1.5}
+                strokeWidth={1.75}
                 strokeDasharray="4 6"
                 strokeLinecap="round"
-                className="text-neutral-600 dark:text-neutral-400"
+                className="text-blue-600 dark:text-blue-400"
                 style={{
                   pathLength: prefersReducedMotion ? 1 : smoothProgress,
                 }}
@@ -195,14 +195,14 @@ export default function ParallaxTimeline({
                 d={svgPaths.cyberPath}
                 stroke="currentColor"
                 strokeWidth={2}
-                className="text-emerald-600/15 dark:text-[#88CC14]/15"
+                className="text-red-600/15 dark:text-red-500/15"
               />
               <motion.path
                 d={svgPaths.cyberPath}
                 stroke="currentColor"
                 strokeWidth={6}
                 strokeLinecap="round"
-                className="text-emerald-500/15 dark:text-[#88CC14]/15"
+                className="text-red-500/15 dark:text-red-500/15"
                 style={{
                   pathLength: prefersReducedMotion ? 1 : smoothProgress,
                 }}
@@ -212,7 +212,7 @@ export default function ParallaxTimeline({
                 stroke="currentColor"
                 strokeWidth={2.5}
                 strokeLinecap="round"
-                className="text-emerald-600 dark:text-[#88CC14]"
+                className="text-red-600 dark:text-red-500"
                 style={{
                   pathLength: prefersReducedMotion ? 1 : smoothProgress,
                 }}
@@ -223,18 +223,10 @@ export default function ParallaxTimeline({
       )}
 
       {/* Chronological 2022-2026 Chapters */}
-      <div className="relative z-10 space-y-6 sm:space-y-10">
+      <div className="relative z-10 space-y-10 sm:space-y-14">
         {years.map((year) => {
           const yearItems = visibleMilestones.filter((m) => m.year === year);
           if (yearItems.length === 0) return null;
-
-          // Keep Cybersecurity first inside Combined mode for priority rhythm
-          const orderedItems =
-            activeMode === 'combined'
-              ? [...yearItems].sort((a, b) =>
-                  a.path === b.path ? 0 : a.path === 'cybersecurity' ? -1 : 1
-                )
-              : yearItems;
 
           return (
             <section
@@ -245,14 +237,14 @@ export default function ParallaxTimeline({
             >
               <YearWatermark year={year} />
 
-              <div className="mb-2 sm:mb-3">
+              <div className="mb-3 sm:mb-4">
                 <span className="text-xs font-mono tracking-widest text-neutral-400 dark:text-neutral-500">
                   {year}
                 </span>
               </div>
 
-              <div className="space-y-2 sm:space-y-4">
-                {orderedItems.map((milestone) => {
+              <div className="space-y-3 sm:space-y-5">
+                {yearItems.map((milestone) => {
                   const trackIdx = pathIndexCounter[milestone.path];
                   pathIndexCounter[milestone.path] += 1;
                   const side = trackIdx % 2 === 0 ? 'left' : 'right';
